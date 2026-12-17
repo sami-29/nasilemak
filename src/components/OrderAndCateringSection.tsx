@@ -150,9 +150,9 @@ export function OrderAndCateringSection() {
                 Feed the whole office or campus.
               </h2>
               <p className="mt-5 text-base leading-relaxed text-[#57534E]">
-                From 100-pack university pop-ups like <em>Manisnya Life Fest</em> to
-                office lunches and family kenduris. Hot, JAKIM Halal-compliant
-                packs delivered on time.
+                We pack hot, JAKIM Halal-compliant nasi lemak for office lunches,
+                family kenduris, and university pop-ups like{" "}
+                <em>Manisnya Life Fest</em>.
               </p>
 
               <div className="mt-8 space-y-4 border-t border-black/12 pt-6 text-sm">

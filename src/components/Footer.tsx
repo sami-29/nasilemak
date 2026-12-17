@@ -10,9 +10,9 @@ export function Footer() {
           <div className="lg:col-span-5">
             <NLSLogo size="lg" inverted />
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/70">
-              Simple comfort food in a simple space. Double-steamed coconut rice,
-              Ayam Goreng Berempah, golden kerak, and slow-simmered sambal across
-              Klang Valley and Johor Bahru.
+              Simple comfort food in a simple space. Coconut rice, crispy Ayam
+              Goreng Berempah, crunchy kerak, and house sambal across Klang
+              Valley and Johor Bahru.
             </p>
             <p className="mt-5 font-condensed text-xl font-bold uppercase tracking-[0.2em] text-[#E0482A]">
               MAKAN · HAPPY · BALIK.

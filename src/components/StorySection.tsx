@@ -35,14 +35,14 @@ export function StorySection() {
             SEDAP IS NOT GOOD ENOUGH.
           </h2>
           <p className="mt-7 max-w-lg text-base leading-relaxed text-[#57534E]">
-            Founded by Colin Soh in Bandar Utama in 2023. Eleven outlets later,
-            the whole team still trains every Monday. Good food gets a smile;
-            real hospitality brings people back.
+            Colin Soh opened the first shop in Bandar Utama in 2023. Eleven
+            outlets later, the whole team still trains every Monday morning to
+            keep both the food and the service warm.
           </p>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#57534E]">
-            We spent an extra RM68,000 just to keep kitchen consistency tight
-            across branches, and fry Ayam Goreng Berempah in small batches all
-            day so every plate lands hot and crisp.
+            We even spent an extra RM68,000 fixing one kitchen consistency
+            bottleneck, and we fry Ayam Goreng Berempah in small batches all day
+            so every plate lands hot.
           </p>
 
           <div className="mt-10 grid grid-cols-3 gap-6 border-t border-black/12 pt-7">

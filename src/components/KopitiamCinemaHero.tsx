@@ -21,7 +21,7 @@ const TIME_MODES: TimeMode[] = [
     id: "breakfast",
     label: "09:00 BREAKFAST",
     headline: "RISE & SAMBAL.",
-    subline: "Bandar Utama opens 9AM on Saturdays and Sundays. Hot rice, cold kopi.",
+    subline: "Bandar Utama opens at 9AM on weekends for morning nasi lemak and kopi.",
     image: "/media/hero-breakfast.jpg",
     meta: "SAT & SUN · BU4 FLAGSHIP",
   },
@@ -30,7 +30,7 @@ const TIME_MODES: TimeMode[] = [
     label: "ALL-DAY",
     headline: "JUST EAT LAH!",
     subline:
-      "Double-steamed coconut rice, Ayam Goreng Berempah, golden kerak, free sambal refills.",
+      "Double-steamed coconut rice, crispy Ayam Goreng Berempah, crunchy kerak, and free sambal refills.",
     image: "/media/hero-allday.jpg",
     meta: "11 OUTLETS · KL, PJ & JB",
   },
@@ -39,7 +39,7 @@ const TIME_MODES: TimeMode[] = [
     label: "14:00 TEA TIME",
     headline: "WORK CAN WAIT.",
     subline:
-      "Monday to Friday, 2 to 6PM. Crispy karipap, Fajar Rojak, and Makan Time Cendol.",
+      "Weekday tea time runs Mon to Fri, 2 to 6PM with karipap, Fajar Rojak, and Makan Time Cendol.",
     image: "/media/hero-teatime.jpg",
     meta: "MON–FRI · 2PM TO 6PM",
   },
