@@ -76,8 +76,8 @@ export function ActionRailSection() {
               <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </div>
 
-            {/* Raw edge-to-edge real photo */}
-            <div className="relative aspect-[4/3.6] w-full overflow-hidden bg-[#141311]">
+            {/* Raw edge-to-edge real photo — uniform flush height across all 4 unequal columns */}
+            <div className="relative h-[320px] w-full flex-1 overflow-hidden bg-[#141311] lg:h-[400px]">
               <img
                 src={col.image}
                 alt={col.alt}
