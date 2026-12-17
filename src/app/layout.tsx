@@ -38,13 +38,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "nasi lemak shop. — Simple Comfort Food, Obsessively Made",
+  title: "nasi lemak shop. — Makan · Happy · Balik",
   description:
-    "Malaysia's modern Neo-Kopitiam celebrating fragrant coconut rice, crispy Ayam Goreng Berempah with golden kerak, and slow-simmered sambal across 11 outlets in Klang Valley & Johor Bahru. JAKIM Halal certified.",
+    "Simple comfort food in a simple space. Double-steamed coconut rice, Ayam Goreng Berempah, golden kerak, and slow-simmered sambal across 11 outlets in Klang Valley & Johor Bahru. 8 outlets JAKIM Halal certified.",
   openGraph: {
-    title: "nasi lemak shop. — Simple Comfort Food, Obsessively Made",
+    title: "nasi lemak shop. — Makan · Happy · Balik",
     description:
-      "Fragrant santan rice, crispy Ayam Goreng Berempah, golden kerak, and house sambal across 11 outlets in Klang Valley & Johor Bahru.",
+      "Double-steamed coconut rice, crispy Ayam Goreng Berempah, golden kerak, and house sambal across 11 outlets in Klang Valley & Johor Bahru.",
     type: "website",
     locale: "en_MY",
   },
@@ -60,7 +60,7 @@ export default function RootLayout({
       lang="en"
       className={`${instrumentSerif.variable} ${barlowCondensed.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="paper-grain bg-santan text-ink antialiased">
+      <body className="paper-grain bg-[#FAF7F2] text-[#111110] antialiased">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

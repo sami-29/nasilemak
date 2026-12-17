@@ -11,8 +11,8 @@ export function StorySection() {
     offset: ["start end", "end start"],
   });
 
-  const photoSlowY = useTransform(scrollYProgress, [0, 1], [28, -28]);
-  const photoFastY = useTransform(scrollYProgress, [0, 1], [-18, 24]);
+  const photoSlowY = useTransform(scrollYProgress, [0, 1], [24, -24]);
+  const photoFastY = useTransform(scrollYProgress, [0, 1], [-16, 20]);
 
   return (
     <section
@@ -30,13 +30,13 @@ export function StorySection() {
           </h2>
           <p className="mt-7 max-w-lg text-base leading-relaxed text-[#57534E]">
             Founded by Colin Soh in Bandar Utama in 2023. Eleven outlets later,
-            the whole team still trains every Monday — because good food gets a
-            smile, but real hospitality brings people back.
+            the whole team still trains every Monday. Good food gets a smile;
+            real hospitality brings people back.
           </p>
           <p className="mt-4 max-w-lg text-sm leading-relaxed text-[#57534E]">
-            From spending an extra RM68,000 to keep kitchen consistency tight across
-            branches, to frying Ayam Goreng Berempah in small batches all day so
-            every plate lands hot and crisp.
+            We spent an extra RM68,000 just to keep kitchen consistency tight
+            across branches, and fry Ayam Goreng Berempah in small batches all
+            day so every plate lands hot and crisp.
           </p>
 
           <div className="mt-10 grid grid-cols-3 gap-6 border-t border-black/12 pt-7">
@@ -71,7 +71,7 @@ export function StorySection() {
         <div className="grid grid-cols-12 items-center gap-4 lg:col-span-6">
           <motion.div
             style={{ y: photoSlowY }}
-            className="col-span-7 overflow-hidden rounded-2xl border border-black/10 bg-[#EFEAE1]"
+            className="col-span-7 overflow-hidden rounded-xl border border-black/10 bg-[#EFEAE1]"
           >
             <img
               src="/media/real-nasi-lemak-plate.jpg"
@@ -81,7 +81,7 @@ export function StorySection() {
           </motion.div>
           <motion.div
             style={{ y: photoFastY }}
-            className="col-span-5 overflow-hidden rounded-2xl border border-black/10 bg-[#111]"
+            className="col-span-5 overflow-hidden rounded-xl border border-black/10 bg-[#111]"
           >
             <img
               src="/media/real-signboard.jpg"
@@ -92,21 +92,23 @@ export function StorySection() {
         </div>
       </div>
 
-      {/* Concise Real Community Quotes */}
-      <div className="mt-24 grid grid-cols-1 gap-6 border-t border-black/12 pt-14 md:grid-cols-3">
+      {/* Borderless Editorial Pull-Quote Strip (Zero SaaS Cards) */}
+      <div className="mt-24 grid grid-cols-1 divide-y divide-black/12 border-y border-black/12 md:grid-cols-3 md:divide-x md:divide-y-0">
         {REVIEWS.map((review) => (
           <article
             key={review.id}
-            className="flex flex-col justify-between rounded-2xl border border-black/10 bg-[#F3ECE1]/50 p-6"
+            className="flex flex-col justify-between py-8 md:px-8 md:first:pl-0 md:last:pr-0"
           >
-            <p className="text-sm leading-relaxed text-[#292725]">
+            <p className="font-serif text-xl leading-snug text-[#111110]">
               “{review.quote}”
             </p>
-            <div className="mt-6 border-t border-black/10 pt-4">
-              <p className="text-sm font-semibold text-[#111110]">{review.author}</p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#57534E]">
+            <div className="mt-6 flex items-baseline justify-between gap-2">
+              <span className="text-xs font-semibold text-[#111110]">
+                {review.author}
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#57534E]">
                 {review.source}
-              </p>
+              </span>
             </div>
           </article>
         ))}

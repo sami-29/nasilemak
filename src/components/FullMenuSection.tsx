@@ -96,13 +96,13 @@ export function FullMenuSection() {
                         {item.code}
                       </span>
                       <div>
-                        <div className="flex flex-wrap items-center gap-2.5">
+                        <div className="flex flex-wrap items-baseline gap-3">
                           <h3 className="font-serif text-2xl text-[#111110] transition-transform duration-300 group-hover:translate-x-1 sm:text-[1.85rem]">
                             {item.name}
                           </h3>
                           {item.badge && (
-                            <span className="rounded-full bg-[#B8361E]/10 px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[#B8361E]">
-                              {item.badge}
+                            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#B8361E]">
+                              · {item.badge}
                             </span>
                           )}
                         </div>
@@ -120,17 +120,17 @@ export function FullMenuSection() {
 
           {/* Right Clean Sticky Real Photo Frame */}
           <div className="lg:sticky lg:top-24 lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#FAF7F2]">
+            <div className="overflow-hidden rounded-xl border border-black/10 bg-[#FAF7F2]">
               <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-[#181614]">
                 <AnimatePresence mode="wait">
                   <motion.img
-                    key={previewImage}
+                    key={`${activeItem.code}-${previewImage}`}
                     src={previewImage}
                     alt={activeItem.name}
-                    initial={{ opacity: 0, scale: 1.04 }}
+                    initial={{ opacity: 0, scale: 1.03 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     className="h-full w-full object-cover"
                   />
                 </AnimatePresence>

@@ -22,7 +22,7 @@ const TIME_MODES: TimeMode[] = [
     label: "09:00 BREAKFAST",
     headline: "RISE & SAMBAL.",
     subline: "Bandar Utama opens 9AM on Saturdays and Sundays. Hot rice, cold kopi.",
-    image: "/media/real-spread.jpg",
+    image: "/media/hero-breakfast.jpg",
     meta: "SAT & SUN · BU4 FLAGSHIP",
   },
   {
@@ -31,7 +31,7 @@ const TIME_MODES: TimeMode[] = [
     headline: "JUST EAT LAH!",
     subline:
       "Double-steamed coconut rice, Ayam Goreng Berempah, golden kerak, free sambal refills.",
-    image: "/media/real-kerak-closeup.jpg",
+    image: "/media/hero-allday.jpg",
     meta: "11 OUTLETS · KL, PJ & JB",
   },
   {
@@ -40,7 +40,7 @@ const TIME_MODES: TimeMode[] = [
     headline: "WORK CAN WAIT.",
     subline:
       "Monday to Friday, 2–6PM. Crispy karipap, Fajar Rojak, and Makan Time Cendol.",
-    image: "/media/real-cendol.jpg",
+    image: "/media/hero-teatime.jpg",
     meta: "MON–FRI · 2PM TO 6PM",
   },
 ];
@@ -53,12 +53,24 @@ const NAV_LINKS = [
   { label: "CATERING", href: "#catering" },
 ];
 
+const AUTO_CYCLE_MS = 6500;
+
 export function KopitiamCinemaHero() {
-  const [modeId, setModeId] = useState<TimeModeId>("allday");
+  const [modeIdx, setModeIdx] = useState(1); // start on ALL-DAY
+  const [paused, setPaused] = useState(false);
   const [reelOpen, setReelOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const activeMode = TIME_MODES.find((m) => m.id === modeId) ?? TIME_MODES[1];
+  const activeMode = TIME_MODES[modeIdx];
+
+  // Auto-cycle smoothly across Breakfast -> All-Day -> Tea Time unless hovered/modal open
+  useEffect(() => {
+    if (paused || reelOpen) return;
+    const timer = setInterval(() => {
+      setModeIdx((prev) => (prev + 1) % TIME_MODES.length);
+    }, AUTO_CYCLE_MS);
+    return () => clearInterval(timer);
+  }, [paused, reelOpen]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -76,14 +88,14 @@ export function KopitiamCinemaHero() {
       id="top"
       className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#141311]"
     >
-      {/* Crisp High-Res Real Photography Canvas */}
+      {/* Razor-Sharp 16:9 Widescreen Editorial Photography with Gentle Slow Drift */}
       <AnimatePresence mode="wait">
         <motion.div
           key={activeMode.id}
-          initial={{ opacity: 0, scale: 1.045 }}
+          initial={{ opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="absolute inset-0"
         >
           <img
@@ -91,7 +103,7 @@ export function KopitiamCinemaHero() {
             alt={activeMode.headline}
             className="h-full w-full object-cover object-center"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/75" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/72" />
         </motion.div>
       </AnimatePresence>
 
@@ -166,7 +178,7 @@ export function KopitiamCinemaHero() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.3 }}
-            className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-white/80"
+            className="mb-3 font-mono text-[11px] uppercase tracking-[0.22em] text-white/85"
           >
             {activeMode.meta}
           </motion.p>
@@ -188,7 +200,11 @@ export function KopitiamCinemaHero() {
         </div>
 
         {/* Bottom Controls Row */}
-        <div className="mt-7 flex flex-col gap-5 border-t border-white/20 pt-5 lg:flex-row lg:items-center lg:justify-between">
+        <div
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          className="mt-7 flex flex-col gap-5 border-t border-white/20 pt-5 lg:flex-row lg:items-center lg:justify-between"
+        >
           <AnimatePresence mode="wait">
             <motion.p
               key={activeMode.subline}
@@ -202,16 +218,16 @@ export function KopitiamCinemaHero() {
             </motion.p>
           </AnimatePresence>
 
-          {/* Sleek Frosted Time-of-Day Switcher */}
+          {/* Sleek Frosted Time-of-Day Switcher (Auto-advances + Clickable) */}
           <div className="inline-flex w-fit items-center rounded-full border border-white/25 bg-black/35 p-1 backdrop-blur-xl">
-            {TIME_MODES.map((m) => {
-              const isActive = m.id === modeId;
+            {TIME_MODES.map((m, idx) => {
+              const isActive = idx === modeIdx;
               return (
                 <button
                   key={m.id}
                   type="button"
-                  onClick={() => setModeId(m.id)}
-                  className={`relative rounded-full px-3.5 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors sm:px-4 sm:text-[11px] ${
+                  onClick={() => setModeIdx(idx)}
+                  className={`relative overflow-hidden rounded-full px-3.5 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors sm:px-4 sm:text-[11px] ${
                     isActive ? "text-[#111110]" : "text-white/80 hover:text-white"
                   }`}
                 >
