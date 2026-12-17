@@ -2,7 +2,7 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { ScrollProgressBar } from "@/components/ScrollProgressBar";
 import { KopitiamCinemaHero } from "@/components/KopitiamCinemaHero";
 import { StorySection } from "@/components/StorySection";
-import { MarqueeBand } from "@/components/MarqueeBand";
+import { ActionRailSection } from "@/components/ActionRailSection";
 import { FullMenuSection } from "@/components/FullMenuSection";
 import { OutletsSection } from "@/components/OutletsSection";
 import { OrderAndCateringSection } from "@/components/OrderAndCateringSection";
@@ -15,7 +15,7 @@ export default function HomePage() {
       <ScrollProgressBar />
       <KopitiamCinemaHero />
       <StorySection />
-      <MarqueeBand />
+      <ActionRailSection />
       <FullMenuSection />
       <OutletsSection />
       <OrderAndCateringSection />

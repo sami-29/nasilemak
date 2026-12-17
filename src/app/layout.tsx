@@ -40,14 +40,37 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "nasi lemak shop. — Makan · Happy · Balik",
   description:
-    "Simple comfort food in a simple space. Double-steamed coconut rice, Ayam Goreng Berempah, golden kerak, and slow-simmered sambal across 11 outlets in Klang Valley & Johor Bahru. 8 outlets JAKIM Halal certified.",
+    "Simple comfort food in a simple space. Coconut rice, crispy Ayam Goreng Berempah, crunchy kerak, and house sambal across 11 outlets in Klang Valley & Johor Bahru. 8 outlets JAKIM Halal certified.",
   openGraph: {
     title: "nasi lemak shop. — Makan · Happy · Balik",
     description:
-      "Double-steamed coconut rice, crispy Ayam Goreng Berempah, golden kerak, and house sambal across 11 outlets in Klang Valley & Johor Bahru.",
+      "Coconut rice, crispy Ayam Goreng Berempah, crunchy kerak, and house sambal across 11 outlets in Klang Valley & Johor Bahru.",
     type: "website",
     locale: "en_MY",
   },
+};
+
+const RESTAURANT_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  name: "nasi lemak shop.",
+  alternateName: "The Nasi Lemak Shop",
+  servesCuisine: ["Malaysian", "Nasi Lemak", "Kopitiam"],
+  priceRange: "RM 4.30 – RM 18.90",
+  telephone: "+60-18-399-2828",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "G10, Oasis Business Centre BU4, Changkat Bandar Utama",
+    addressLocality: "Petaling Jaya",
+    addressRegion: "Selangor",
+    postalCode: "47800",
+    addressCountry: "MY",
+  },
+  sameAs: [
+    "https://www.instagram.com/nasilemakshop.my/",
+    "https://www.facebook.com/nasilemakshop.my",
+    "https://www.threads.com/@nasilemakshop.my",
+  ],
 };
 
 export default function RootLayout({
@@ -57,9 +80,15 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-MY"
       className={`${instrumentSerif.variable} ${barlowCondensed.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(RESTAURANT_SCHEMA) }}
+        />
+      </head>
       <body className="paper-grain bg-[#FAF7F2] text-[#111110] antialiased">
         <SmoothScroll>{children}</SmoothScroll>
       </body>
