@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-santan: #FAF6F0;
+  --color-santan-deep: #F1EAE0;
+  --color-santan-border: #E2D9CC;
+  --color-ink: #111110;
+  --color-ink-soft: #292725;
+  --color-ink-muted: #5C5750;
+  --color-sambal: #B8361E;
+  --color-sambal-dark: #932814;
+  --color-pandan: #2D4F3B;
+  --color-pandan-soft: #E5EFE8;
+  --color-kerak: #C88A2E;
+
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-condensed: var(--font-barlow-condensed), system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+:root {
+  --bg-santan: #FAF6F0;
+  --ink: #111110;
+}
+
+html {
+  background-color: var(--bg-santan);
+  color: var(--ink);
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-santan);
+  color: var(--ink);
+  font-family: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: #B8361E;
+  color: #FAF6F0;
+}
+
+/* Subtle editorial paper grain */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Custom hairline utility */
+.hairline {
+  border-color: rgba(17, 17, 16, 0.12);
+}

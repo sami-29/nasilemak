@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js & static export
+.next/
+out/
+
+# Raw unedited scratch media (only keep curated production assets in public/media/)
+public/media/ig/
+public/media/video/reel_*.mp4
+public/media/video/food_*.mp4
+public/media/video/nls-reel.mp4
+public/media/video/cinema-*.mp4
+public/media/video/v-breakfast.mp4
+public/media/video/v-teatime.mp4
+
+# Misc
+.DS_Store
+*.log
+.env*.local
