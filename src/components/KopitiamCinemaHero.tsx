@@ -45,6 +45,30 @@ const TIME_MODES: TimeMode[] = [
   },
 ];
 
+const FILM_SCENES = [
+  {
+    id: "scene-1",
+    index: "01",
+    title: "AYAM GORENG BEREMPAH",
+    caption: "Crisp spiced chicken leg, coconut rice, and crunchy kerak.",
+    video: "/media/video/v-allday.mp4",
+  },
+  {
+    id: "scene-2",
+    index: "02",
+    title: "MAKAN TIME CENDOL",
+    caption: "Fresh green pandan jelly pressed into ice with real gula melaka.",
+    video: "/media/video/v-teatime.mp4",
+  },
+  {
+    id: "scene-3",
+    index: "03",
+    title: "BANDAR UTAMA TO JB",
+    caption: "Eleven outlets across Klang Valley and Johor Bahru.",
+    video: "/media/video/v-breakfast.mp4",
+  },
+];
+
 const NAV_LINKS = [
   { label: "STORY", href: "#story" },
   { label: "MENU", href: "#menu" },
@@ -53,16 +77,33 @@ const NAV_LINKS = [
   { label: "CATERING", href: "#catering" },
 ];
 
+const INTRO_WORDS = ["MAKAN.", "HAPPY.", "BALIK."];
 const AUTO_CYCLE_MS = 6500;
 
 export function KopitiamCinemaHero() {
+  const [introDone, setIntroDone] = useState(false);
+  const [introWordIdx, setIntroWordIdx] = useState(0);
   const [modeIdx, setModeIdx] = useState(1); // start on ALL-DAY
   const [paused, setPaused] = useState(false);
   const [reelOpen, setReelOpen] = useState(false);
+  const [filmSceneIdx, setFilmSceneIdx] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
 
   const activeMode = TIME_MODES[modeIdx];
+  const activeScene = FILM_SCENES[filmSceneIdx];
+
+  // Crisp 0.95s 3-beat cinema shutter intro
+  useEffect(() => {
+    const t1 = setTimeout(() => setIntroWordIdx(1), 260);
+    const t2 = setTimeout(() => setIntroWordIdx(2), 520);
+    const t3 = setTimeout(() => setIntroDone(true), 920);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolledPastHero(window.scrollY > window.innerHeight * 0.72);
@@ -91,7 +132,35 @@ export function KopitiamCinemaHero() {
 
   return (
     <>
-      {/* Clean Scroll-Aware Floating Sticky Header (appears smoothly after hero) */}
+      {/* 0. Crisp 3-Beat Cinema Shutter Intro (0.92s) */}
+      <AnimatePresence>
+        {!introDone && (
+          <motion.div
+            initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
+            exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
+            transition={{ duration: 0.72, ease: [0.77, 0, 0.175, 1] }}
+            className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#111110] text-[#FAF7F2]"
+          >
+            <NLSLogo size="md" inverted />
+            <div className="mt-6 h-10 overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={INTRO_WORDS[introWordIdx]}
+                  initial={{ y: "100%", opacity: 0 }}
+                  animate={{ y: "0%", opacity: 1 }}
+                  exit={{ y: "-100%", opacity: 0 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  className="font-condensed text-3xl font-extrabold tracking-[0.16em] text-[#E0482A] uppercase"
+                >
+                  {INTRO_WORDS[introWordIdx]}
+                </motion.p>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Scroll-Aware Floating Sticky Header */}
       <AnimatePresence>
         {scrolledPastHero && (
           <motion.header
@@ -118,6 +187,7 @@ export function KopitiamCinemaHero() {
               </nav>
               <a
                 href="#outlets"
+                data-cursor="11 OUTLETS"
                 className="rounded-full bg-[#111110] px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FAF7F2] transition-colors hover:bg-[#B8361E]"
               >
                 Find Outlet
@@ -135,7 +205,7 @@ export function KopitiamCinemaHero() {
         <AnimatePresence mode="wait">
           <motion.div
             key={activeMode.id}
-            initial={{ opacity: 0, scale: 1.06 }}
+            initial={{ opacity: 0, scale: 1.07 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{
@@ -149,7 +219,7 @@ export function KopitiamCinemaHero() {
               alt={activeMode.headline}
               className="h-full w-full object-cover object-center"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/78" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-black/15 to-black/80" />
           </motion.div>
         </AnimatePresence>
 
@@ -264,7 +334,7 @@ export function KopitiamCinemaHero() {
               </motion.p>
             </AnimatePresence>
 
-            {/* Sleek Frosted Time-of-Day Switcher with Delicate Auto-Advance Progress Line */}
+            {/* Sleek Frosted Time-of-Day Switcher with Progress Line */}
             <div className="inline-flex w-fit items-center rounded-full border border-white/25 bg-black/35 p-1 backdrop-blur-xl">
               {TIME_MODES.map((m, idx) => {
                 const isActive = idx === modeIdx;
@@ -273,6 +343,7 @@ export function KopitiamCinemaHero() {
                     key={m.id}
                     type="button"
                     onClick={() => setModeIdx(idx)}
+                    data-cursor="SWITCH"
                     className={`relative overflow-hidden rounded-full px-3.5 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors sm:px-4 sm:text-[11px] ${
                       isActive ? "text-[#111110]" : "text-white/80 hover:text-white"
                     }`}
@@ -292,7 +363,7 @@ export function KopitiamCinemaHero() {
                         animate={{ scaleX: 1 }}
                         transition={{ duration: AUTO_CYCLE_MS / 1000, ease: "linear" }}
                         style={{ transformOrigin: "left" }}
-                        className="absolute right-3 bottom-0.5 left-3 z-20 h-[2px] rounded-full bg-[#B8361E]/75"
+                        className="absolute right-3 bottom-0.5 left-3 z-20 h-[2px] rounded-full bg-[#B8361E]/80"
                       />
                     )}
                   </button>
@@ -300,19 +371,35 @@ export function KopitiamCinemaHero() {
               })}
             </div>
 
-            {/* Play Real Vertical Reel Button */}
+            {/* Live Moving Mini-Video Pill Button */}
             <button
               type="button"
-              onClick={() => setReelOpen(true)}
-              className="group inline-flex w-fit items-center gap-2.5 rounded-full bg-[#FAF7F2] px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#111110] transition-all duration-300 hover:bg-white"
+              onClick={() => {
+                setFilmSceneIdx(0);
+                setReelOpen(true);
+              }}
+              data-cursor="▶ WATCH"
+              className="group inline-flex w-fit items-center gap-3 rounded-full border border-white/25 bg-[#FAF7F2] py-1.5 pr-5 pl-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#111110] transition-transform duration-300 hover:scale-[1.03] hover:bg-white"
             >
-              <Play className="h-3.5 w-3.5 fill-current text-[#B8361E] transition-transform duration-300 group-hover:scale-110" />
-              <span>PLAY REEL</span>
+              <span className="relative h-9 w-12 overflow-hidden rounded-full bg-black">
+                <video
+                  src="/media/video/v-allday.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="h-full w-full object-cover"
+                />
+                <span className="absolute inset-0 flex items-center justify-center bg-black/25">
+                  <Play className="h-3 w-3 fill-current text-white" />
+                </span>
+              </span>
+              <span>WATCH REEL</span>
             </button>
           </div>
         </div>
 
-        {/* Crisp Native-Vertical Reel Modal */}
+        {/* 3-Scene Kinetic Real Reel Modal (Native Sharp 4:5 Framing) */}
         <AnimatePresence>
           {reelOpen && (
             <motion.div
@@ -320,32 +407,100 @@ export function KopitiamCinemaHero() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setReelOpen(false)}
-              className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-6 backdrop-blur-md"
+              className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C0B0A]/92 p-5 backdrop-blur-xl sm:p-8"
             >
               <motion.div
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, scale: 0.94, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-[380px] overflow-hidden rounded-2xl border border-white/15 bg-black shadow-2xl"
+                className="grid w-full max-w-3xl grid-cols-1 items-center gap-6 rounded-2xl border border-white/15 bg-[#141311] p-5 text-[#FAF7F2] shadow-2xl sm:grid-cols-12 sm:p-7"
               >
-                <button
-                  type="button"
-                  onClick={() => setReelOpen(false)}
-                  aria-label="Close reel"
-                  className="absolute top-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition hover:bg-white hover:text-black"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-                <video
-                  src="/media/video/v-allday.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  className="aspect-[4/5] w-full object-cover"
-                />
+                {/* Sharp Native 4:5 Video Stage */}
+                <div className="relative overflow-hidden rounded-xl bg-black sm:col-span-6">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeScene.id}
+                      initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
+                      animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
+                      exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
+                      transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+                    >
+                      <video
+                        src={activeScene.video}
+                        autoPlay
+                        muted
+                        playsInline
+                        onEnded={() =>
+                          setFilmSceneIdx((i) => (i + 1) % FILM_SCENES.length)
+                        }
+                        className="aspect-[4/5] w-full object-cover"
+                      />
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                {/* Right Kinetic Scene Switcher */}
+                <div className="flex h-full flex-col justify-between sm:col-span-6">
+                  <div className="flex items-start justify-between">
+                    <NLSLogo size="sm" inverted />
+                    <button
+                      type="button"
+                      onClick={() => setReelOpen(false)}
+                      aria-label="Close reel"
+                      className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white transition hover:bg-white hover:text-black"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  <div className="my-6">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E0482A]">
+                      CLIP {activeScene.index} / 03
+                    </p>
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeScene.id}
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <h3 className="mt-2 font-condensed text-4xl leading-[0.95] font-extrabold tracking-tight uppercase">
+                          {activeScene.title}
+                        </h3>
+                        <p className="mt-3 text-sm leading-relaxed text-white/75">
+                          {activeScene.caption}
+                        </p>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+
+                  {/* Scene Selector List */}
+                  <div className="divide-y divide-white/12 border-t border-white/12">
+                    {FILM_SCENES.map((scene, idx) => {
+                      const active = idx === filmSceneIdx;
+                      return (
+                        <button
+                          key={scene.id}
+                          type="button"
+                          onClick={() => setFilmSceneIdx(idx)}
+                          className={`flex w-full items-center justify-between py-3 text-left font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                            active ? "text-white" : "text-white/45 hover:text-white/80"
+                          }`}
+                        >
+                          <span>
+                            {scene.index} · {scene.title}
+                          </span>
+                          {active && (
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#E0482A]" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
               </motion.div>
             </motion.div>
           )}

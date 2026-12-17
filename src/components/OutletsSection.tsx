@@ -204,6 +204,7 @@ export function OutletsSection() {
                   href={outlet.wazeUrl}
                   target="_blank"
                   rel="noreferrer"
+                  data-cursor="WAZE ↗"
                   className="inline-flex items-center gap-1 text-[#111110] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#B8361E] hover:decoration-[#B8361E]"
                 >
                   Waze <ArrowUpRight className="h-3.5 w-3.5" />
@@ -212,6 +213,7 @@ export function OutletsSection() {
                   href={outlet.mapsUrl}
                   target="_blank"
                   rel="noreferrer"
+                  data-cursor="MAPS ↗"
                   className="inline-flex items-center gap-1 text-[#57534E] transition-colors hover:text-[#111110]"
                 >
                   Maps <ArrowUpRight className="h-3.5 w-3.5" />

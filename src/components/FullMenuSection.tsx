@@ -97,6 +97,7 @@ export function FullMenuSection() {
                       <button
                         key={item.code}
                         type="button"
+                        data-cursor={item.price}
                         onMouseEnter={() => setHoveredItemCode(item.code)}
                         onClick={() => setHoveredItemCode(item.code)}
                         className={`group flex w-full items-baseline justify-between gap-4 py-5 text-left transition-opacity ${
@@ -145,10 +146,10 @@ export function FullMenuSection() {
                     key={`${activeItem.code}-${previewImage}`}
                     src={previewImage}
                     alt={activeItem.name}
-                    initial={{ opacity: 0, scale: 1.03 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    initial={{ clipPath: "inset(100% 0% 0% 0%)", scale: 1.08 }}
+                    animate={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
+                    exit={{ opacity: 0.4 }}
+                    transition={{ duration: 0.42, ease: [0.76, 0, 0.24, 1] }}
                     className="h-full w-full object-cover"
                   />
                 </AnimatePresence>
