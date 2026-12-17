@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { CheckCircle2, ArrowUpRight, MessageCircle } from "lucide-react";
 
 const ORDER_CHANNELS = [
   {
@@ -47,6 +48,11 @@ export function OrderAndCateringSection() {
     message: "",
   });
 
+  const whatsappText = encodeURIComponent(
+    `Hi Nasi Lemak Shop! Catering inquiry:\nType: ${inquiryType}\nName: ${formData.name}\nEmail: ${formData.email}\nPacks: ${formData.packs}\nNotes: ${formData.message || "-"}`
+  );
+  const whatsappUrl = `https://wa.me/60183992828?text=${whatsappText}`;
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
@@ -54,13 +60,19 @@ export function OrderAndCateringSection() {
 
   return (
     <>
-      {/* Order Hub — Clean 3-Column Architectural Grid (Zero SaaS Cards) */}
+      {/* Order Hub — Clean 3-Column Architectural Grid */}
       <section
         id="order"
         className="border-t border-black/10 bg-[#F3ECE1]/60 py-24 lg:py-28"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
-          <div className="flex flex-col justify-between gap-4 border-b border-black/12 pb-8 md:flex-row md:items-end">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col justify-between gap-4 border-b border-black/12 pb-8 md:flex-row md:items-end"
+          >
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B8361E]">
                 ORDER & PICK UP
@@ -73,12 +85,20 @@ export function OrderAndCateringSection() {
               Dine in with friends, pick up on your lunch break, or order to the
               office.
             </p>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 divide-y divide-black/12 border-b border-black/12 md:grid-cols-3 md:divide-x md:divide-y-0">
-            {ORDER_CHANNELS.map((channel) => (
-              <div
+            {ORDER_CHANNELS.map((channel, idx) => (
+              <motion.div
                 key={channel.title}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{
+                  duration: 0.5,
+                  delay: idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
                 className="flex flex-col justify-between py-9 md:px-8 md:first:pl-0 md:last:pr-0"
               >
                 <div>
@@ -103,7 +123,7 @@ export function OrderAndCateringSection() {
                   <span>{channel.cta}</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -116,7 +136,13 @@ export function OrderAndCateringSection() {
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5"
+            >
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B8361E]">
                 CATERING & BULK ORDERS
               </p>
@@ -125,7 +151,7 @@ export function OrderAndCateringSection() {
               </h2>
               <p className="mt-5 text-base leading-relaxed text-[#57534E]">
                 From 100-pack university pop-ups like <em>Manisnya Life Fest</em> to
-                office lunches and family kenduris — hot, JAKIM Halal-compliant
+                office lunches and family kenduris. Hot, JAKIM Halal-compliant
                 packs delivered on time.
               </p>
 
@@ -156,7 +182,7 @@ export function OrderAndCateringSection() {
                   </a>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             <div className="lg:col-span-7">
               <div className="border-t border-black/15 pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
@@ -168,16 +194,27 @@ export function OrderAndCateringSection() {
                     </h3>
                     <p className="mt-3 max-w-md text-sm leading-relaxed text-[#57534E]">
                       Your <strong className="text-[#111110]">{inquiryType}</strong>{" "}
-                      request ({formData.packs}) is ready for our events team. We’ll
-                      get back to you shortly.
+                      request ({formData.packs}) is ready. Send it straight to our
+                      BU4 WhatsApp desk for the fastest reply.
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => setSubmitted(false)}
-                      className="mt-6 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#B8361E] underline underline-offset-4"
-                    >
-                      Send another inquiry
-                    </button>
+                    <div className="mt-7 flex flex-wrap items-center gap-4">
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-[#2D4F3B] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF7F2] transition-colors hover:bg-[#1E3B2B]"
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        Send via WhatsApp
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => setSubmitted(false)}
+                        className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#57534E] underline underline-offset-4 hover:text-[#111110]"
+                      >
+                        Edit details
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">

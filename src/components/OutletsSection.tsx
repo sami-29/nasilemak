@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Search, ShieldCheck } from "lucide-react";
 import { OUTLETS, type Outlet } from "@/data/site-data";
@@ -13,9 +13,44 @@ const REGIONS: Array<"All" | Outlet["region"]> = [
   "Johor Bahru",
 ];
 
+function getKLOpenStatus() {
+  try {
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Kuala_Lumpur",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(now);
+    const weekday = parts.find((p) => p.type === "weekday")?.value ?? "";
+    const hour = Number(parts.find((p) => p.type === "hour")?.value ?? 12);
+    const minute = parts.find((p) => p.type === "minute")?.value ?? "00";
+    const isWeekend = weekday === "Sat" || weekday === "Sun";
+    const isOpenStandard = hour >= 10 && hour < 22;
+    const isOpenBU4 = (isWeekend ? hour >= 9 : hour >= 10) && hour < 22;
+    return {
+      klTime: `${String(hour).padStart(2, "0")}:${minute} MYT`,
+      isOpenStandard,
+      isOpenBU4,
+    };
+  } catch {
+    return { klTime: "MYT", isOpenStandard: true, isOpenBU4: true };
+  }
+}
+
 export function OutletsSection() {
   const [selectedRegion, setSelectedRegion] = useState<"All" | Outlet["region"]>("All");
   const [query, setQuery] = useState("");
+  const [klStatus, setKlStatus] = useState<{
+    klTime: string;
+    isOpenStandard: boolean;
+    isOpenBU4: boolean;
+  } | null>(null);
+
+  useEffect(() => {
+    setKlStatus(getKLOpenStatus());
+  }, []);
 
   const filteredOutlets = useMemo(() => {
     return OUTLETS.filter((outlet) => {
@@ -36,11 +71,29 @@ export function OutletsSection() {
     <section id="outlets" className="border-t border-black/10 bg-[#FAF7F2] py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-6 lg:px-12">
         {/* Header */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+        >
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B8361E]">
-              11 OUTLETS NATIONWIDE
-            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B8361E]">
+                11 OUTLETS NATIONWIDE
+              </p>
+              {klStatus && (
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#2D4F3B]">
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      klStatus.isOpenStandard ? "bg-[#2D4F3B]" : "bg-[#B8361E]"
+                    }`}
+                  />
+                  {klStatus.isOpenStandard ? "OPEN NOW" : "OPENS 10AM"} · {klStatus.klTime}
+                </span>
+              )}
+            </div>
             <h2 className="mt-2 font-serif text-4xl leading-none text-[#111110] sm:text-6xl">
               Find your nearest table.
             </h2>
@@ -56,7 +109,7 @@ export function OutletsSection() {
               className="w-full border-b border-black/25 bg-transparent py-2.5 pr-3 pl-10 text-sm text-[#111110] placeholder:text-[#57534E]/70 focus:border-[#111110] focus:outline-none"
             />
           </div>
-        </div>
+        </motion.div>
 
         {/* Region Filter Strip */}
         <div className="mt-9 flex flex-wrap gap-2 border-b border-black/12 pb-6">
@@ -92,11 +145,15 @@ export function OutletsSection() {
           })}
         </div>
 
-        {/* Architectural Editorial Store Directory (Zero Repetitive SaaS Cards) */}
+        {/* Architectural Editorial Store Directory */}
         <div className="divide-y divide-black/12 border-b border-black/12">
           {filteredOutlets.map((outlet, index) => (
-            <div
+            <motion.div
+              layout
               key={outlet.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25 }}
               className="group grid grid-cols-1 gap-4 py-6 transition-colors hover:bg-[#F3ECE1]/55 lg:grid-cols-12 lg:items-center lg:px-3"
             >
               {/* Index & Name */}
@@ -160,7 +217,7 @@ export function OutletsSection() {
                   Maps <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 

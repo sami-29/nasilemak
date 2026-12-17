@@ -21,7 +21,13 @@ export function StorySection() {
       className="mx-auto max-w-7xl px-6 py-24 lg:px-12 lg:py-36"
     >
       <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-6"
+        >
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B8361E]">
             SIMPLE COMFORT FOOD IN A SIMPLE SPACE
           </p>
@@ -65,7 +71,7 @@ export function StorySection() {
               </p>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Crisp Asymmetric Real Photo Diptych */}
         <div className="grid grid-cols-12 items-center gap-4 lg:col-span-6">
@@ -92,11 +98,15 @@ export function StorySection() {
         </div>
       </div>
 
-      {/* Borderless Editorial Pull-Quote Strip (Zero SaaS Cards) */}
+      {/* Borderless Editorial Pull-Quote Strip */}
       <div className="mt-24 grid grid-cols-1 divide-y divide-black/12 border-y border-black/12 md:grid-cols-3 md:divide-x md:divide-y-0">
-        {REVIEWS.map((review) => (
-          <article
+        {REVIEWS.map((review, idx) => (
+          <motion.article
             key={review.id}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.55, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col justify-between py-8 md:px-8 md:first:pl-0 md:last:pr-0"
           >
             <p className="font-serif text-xl leading-snug text-[#111110]">
@@ -110,7 +120,7 @@ export function StorySection() {
                 {review.source}
               </span>
             </div>
-          </article>
+          </motion.article>
         ))}
       </div>
     </section>

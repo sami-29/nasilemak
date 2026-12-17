@@ -40,7 +40,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   {
     id: "nasi-lemak",
     label: "Nasi Lemak",
-    subtitle: "Served on banana leaf & brown paper with coconut rice, sambal, ikan bilis, peanuts, egg & cucumber.",
+    subtitle:
+      "Served on banana leaf and brown paper with double-steamed coconut rice, house sambal, ikan bilis, peanuts, egg, and cucumber.",
     defaultImage: "/media/real-nasi-lemak-plate.jpg",
     items: [
       {
@@ -54,8 +55,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         code: "N02",
         name: "Nasi Lemak Sambal Sotong",
-        price: "RM 13.90 – 18.50",
-        note: "Tender squid simmered in our caramelized sweet-savory sambal tumis.",
+        price: "RM 13.90",
+        note: "Tender squid simmered in caramelized sweet-savory sambal tumis.",
         image: "/media/real-kerak-closeup.jpg",
       },
       {
@@ -69,29 +70,29 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         code: "N04",
         name: "Nasi Lemak Curry Chicken",
-        price: "RM 15.90 – 16.90",
+        price: "RM 15.90",
         note: "Rich Malaysian chicken and potato curry steeped in thick santan.",
         image: "/media/real-spread.jpg",
       },
       {
         code: "N05",
         name: "Nasi Lemak Sambal Kerang",
-        price: "RM 13.90 – 17.50",
-        note: "Plump cockles folded into smoky, aromatic house sambal.",
+        price: "RM 13.90",
+        note: "Plump cockles folded into smoky house sambal.",
         image: "/media/real-kerak-closeup.jpg",
       },
       {
         code: "N06",
         name: "Nasi Lemak Sambal Udang Petai",
-        price: "RM 15.90 – 18.90",
+        price: "RM 15.90",
         note: "Fresh prawns wok-tossed with crunchy petai beans and house sambal.",
         image: "/media/real-kerak-closeup.jpg",
       },
       {
         code: "N07",
         name: "Nasi Lemak Biasa",
-        price: "RM 6.80 – 9.50",
-        note: "Fragrant coconut rice, sambal, crispy ikan bilis, roasted peanuts, cucumber, egg.",
+        price: "RM 6.80",
+        note: "Fragrant coconut rice, sambal, crispy ikan bilis, roasted peanuts, cucumber, and egg.",
         image: "/media/real-nasi-lemak-plate.jpg",
       },
     ],
@@ -99,34 +100,34 @@ export const MENU_CATEGORIES: MenuCategory[] = [
   {
     id: "noodles",
     label: "Noodles & Classics",
-    subtitle: "Everyday Malaysian kopitiam bowls cooked fresh from morning through dinner.",
+    subtitle: "Malaysian kopitiam bowls cooked fresh from morning through dinner.",
     defaultImage: "/media/real-spread.jpg",
     items: [
       {
         code: "S01",
         name: "Asam Laksa",
         price: "RM 15.90",
-        note: "Bright tamarind mackerel broth with mint, pineapple, bunga kantan, and shrimp paste.",
+        note: "Tangy tamarind mackerel broth with mint, pineapple, bunga kantan, and shrimp paste.",
         image: "/media/real-spread.jpg",
       },
       {
         code: "S02",
         name: "Prawn Noodles",
         price: "RM 16.90",
-        note: "Savory prawn-head broth with springy noodles, fresh prawns, kangkung, and shallots.",
+        note: "Savory prawn-head broth with springy noodles, prawns, kangkung, and shallots.",
         image: "/media/real-spread.jpg",
       },
       {
         code: "S03",
         name: "Hor Fun Soup",
         price: "RM 15.90",
-        note: "Silky flat rice noodles in a clear chicken-and-prawn oil broth with shredded chicken.",
+        note: "Silky flat rice noodles in clear chicken-and-prawn oil broth with shredded chicken.",
         image: "/media/real-spread.jpg",
       },
       {
         code: "S04",
         name: "Lontong Nasi Impit",
-        price: "RM 15.90",
+        price: "RM 16.90",
         note: "Pressed rice cakes in turmeric sayur lodeh gravy with sambal and serunding.",
         image: "/media/real-spread.jpg",
       },
@@ -144,6 +145,13 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         price: "RM 18.90",
         note: "Stir-fried beehoon topped with our whole crispy Ayam Goreng Berempah.",
         image: "/media/real-nasi-lemak-plate.jpg",
+      },
+      {
+        code: "S07",
+        name: "Mee Siam",
+        price: "RM 8.90",
+        note: "Classic tangy fried beehoon with sambal, egg strips, and lime.",
+        image: "/media/real-spread.jpg",
       },
       {
         code: "S08",
@@ -185,8 +193,8 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         code: "A01",
         name: "Fried Chicken (À La Carte)",
-        price: "RM 10.90 – 13.90",
-        note: "One extra whole piece of Ayam Goreng Berempah with golden kerak.",
+        price: "RM 10.90",
+        note: "Extra whole piece of Ayam Goreng Berempah with golden kerak.",
         image: "/media/real-nasi-lemak-plate.jpg",
       },
       {
@@ -237,21 +245,21 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         code: "D03",
         name: "Coconut Bingsu",
         price: "RM 15.90",
-        note: "Creamy santan-infused snow ice topped with toasted coconut.",
+        note: "Creamy santan snow ice topped with toasted coconut.",
         image: "/media/real-cendol.jpg",
       },
       {
         code: "D04",
         name: "Calamansi Bingsu",
         price: "RM 15.90",
-        note: "Zesty limau kasturi shaved ice — sharp, bright, refreshing.",
+        note: "Zesty limau kasturi shaved ice. Sharp, bright, refreshing.",
         image: "/media/real-cendol.jpg",
       },
       {
         code: "D05",
         name: "Chocolate Bingsu",
         price: "RM 15.90",
-        note: "Rich cocoa snow ice for chocolate fans.",
+        note: "Rich cocoa snow ice for chocolate lovers.",
         image: "/media/real-cendol.jpg",
       },
     ],
@@ -265,21 +273,21 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         code: "B02",
         name: "Signature Kopi / Kopi-C",
-        price: "RM 4.90 – 5.50",
+        price: "RM 4.90",
         note: "Traditional dark-roast Malaysian kopi served hot or iced in our steel cup.",
         badge: "Kaw",
       },
       {
         code: "B05",
         name: "Teh Tarik / Teh-C",
-        price: "RM 4.50 – 5.50",
+        price: "RM 4.50",
         note: "Pulled Ceylon black tea with condensed or evaporated milk.",
       },
       {
         code: "B08",
         name: "Cham",
         price: "RM 5.50",
-        note: "Half kopi, half teh — smooth, bold, and classic.",
+        note: "Half kopi, half teh. Smooth, bold, classic.",
       },
       {
         code: "B09",
@@ -290,7 +298,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
       {
         code: "B13",
         name: "Fresh Calamansi / Honey Lemon",
-        price: "RM 4.90 – 5.50",
+        price: "RM 5.50",
         note: "Cold citrus to cut right through the sambal heat.",
       },
     ],
