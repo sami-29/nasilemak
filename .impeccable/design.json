@@ -1,0 +1,512 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T12:34:55Z",
+  "title": "Design System: nasi lemak shop. (V2)",
+  "extensions": {
+    "colorMeta": {
+      "sambal": {
+        "role": "primary",
+        "displayName": "Sambal Red",
+        "canonical": "#b81f0d",
+        "tonalRamp": [
+          "oklch(15% 0.040 31)",
+          "oklch(26% 0.113 31)",
+          "oklch(38% 0.162 31)",
+          "oklch(49% 0.186 31)",
+          "oklch(61% 0.186 31)",
+          "oklch(72% 0.162 31)",
+          "oklch(84% 0.113 31)",
+          "oklch(95% 0.040 31)"
+        ]
+      },
+      "sambal-deep": {
+        "role": "primary",
+        "displayName": "Deep Sambal",
+        "canonical": "#6d0d05",
+        "tonalRamp": [
+          "oklch(15% 0.027 30)",
+          "oklch(26% 0.077 30)",
+          "oklch(38% 0.111 30)",
+          "oklch(49% 0.128 30)",
+          "oklch(61% 0.128 30)",
+          "oklch(72% 0.111 30)",
+          "oklch(84% 0.077 30)",
+          "oklch(95% 0.027 30)"
+        ]
+      },
+      "yolk": {
+        "role": "secondary",
+        "displayName": "Egg Yolk",
+        "canonical": "#ffc42b",
+        "tonalRamp": [
+          "oklch(15% 0.035 85)",
+          "oklch(26% 0.098 85)",
+          "oklch(38% 0.141 85)",
+          "oklch(49% 0.162 85)",
+          "oklch(61% 0.162 85)",
+          "oklch(72% 0.141 85)",
+          "oklch(84% 0.098 85)",
+          "oklch(95% 0.035 85)"
+        ]
+      },
+      "yolk-hover": {
+        "role": "secondary",
+        "displayName": "Egg Yolk, hover",
+        "canonical": "#ffd663",
+        "tonalRamp": [
+          "oklch(15% 0.029 90)",
+          "oklch(26% 0.083 90)",
+          "oklch(38% 0.120 90)",
+          "oklch(49% 0.138 90)",
+          "oklch(61% 0.138 90)",
+          "oklch(72% 0.120 90)",
+          "oklch(84% 0.083 90)",
+          "oklch(95% 0.029 90)"
+        ]
+      },
+      "sage": {
+        "role": "secondary",
+        "displayName": "Shop Sage",
+        "canonical": "#a9ccae",
+        "tonalRamp": [
+          "oklch(15% 0.012 149)",
+          "oklch(26% 0.033 149)",
+          "oklch(38% 0.048 149)",
+          "oklch(49% 0.055 149)",
+          "oklch(61% 0.055 149)",
+          "oklch(72% 0.048 149)",
+          "oklch(84% 0.033 149)",
+          "oklch(95% 0.012 149)"
+        ]
+      },
+      "paper": {
+        "role": "tertiary",
+        "displayName": "Brown Paper",
+        "canonical": "#dcbb8a",
+        "tonalRamp": [
+          "oklch(15% 0.016 77)",
+          "oklch(26% 0.045 77)",
+          "oklch(38% 0.064 77)",
+          "oklch(49% 0.073 77)",
+          "oklch(61% 0.073 77)",
+          "oklch(72% 0.064 77)",
+          "oklch(84% 0.045 77)",
+          "oklch(95% 0.016 77)"
+        ]
+      },
+      "enamel": {
+        "role": "tertiary",
+        "displayName": "Enamel White",
+        "canonical": "#fbfcff",
+        "tonalRamp": [
+          "oklch(15% 0.001 271)",
+          "oklch(26% 0.002 271)",
+          "oklch(38% 0.004 271)",
+          "oklch(49% 0.004 271)",
+          "oklch(61% 0.004 271)",
+          "oklch(72% 0.004 271)",
+          "oklch(84% 0.002 271)",
+          "oklch(95% 0.001 271)"
+        ]
+      },
+      "cobalt": {
+        "role": "tertiary",
+        "displayName": "Rim Cobalt",
+        "canonical": "#1c3b94",
+        "tonalRamp": [
+          "oklch(15% 0.032 265)",
+          "oklch(26% 0.090 265)",
+          "oklch(38% 0.129 265)",
+          "oklch(49% 0.149 265)",
+          "oklch(61% 0.149 265)",
+          "oklch(72% 0.129 265)",
+          "oklch(84% 0.090 265)",
+          "oklch(95% 0.032 265)"
+        ]
+      },
+      "leaf": {
+        "role": "tertiary",
+        "displayName": "Banana Leaf",
+        "canonical": "#0f5a34",
+        "tonalRamp": [
+          "oklch(15% 0.020 155)",
+          "oklch(26% 0.056 155)",
+          "oklch(38% 0.081 155)",
+          "oklch(49% 0.093 155)",
+          "oklch(61% 0.093 155)",
+          "oklch(72% 0.081 155)",
+          "oklch(84% 0.056 155)",
+          "oklch(95% 0.020 155)"
+        ]
+      },
+      "leaf-deep": {
+        "role": "tertiary",
+        "displayName": "Deep Banana Leaf",
+        "canonical": "#083620",
+        "tonalRamp": [
+          "oklch(15% 0.013 157)",
+          "oklch(26% 0.038 157)",
+          "oklch(38% 0.054 157)",
+          "oklch(49% 0.062 157)",
+          "oklch(61% 0.062 157)",
+          "oklch(72% 0.054 157)",
+          "oklch(84% 0.038 157)",
+          "oklch(95% 0.013 157)"
+        ]
+      },
+      "leaf-text": {
+        "role": "tertiary",
+        "displayName": "Pale Leaf",
+        "canonical": "#f3ffe9",
+        "tonalRamp": [
+          "oklch(15% 0.007 131)",
+          "oklch(26% 0.019 131)",
+          "oklch(38% 0.027 131)",
+          "oklch(49% 0.031 131)",
+          "oklch(61% 0.031 131)",
+          "oklch(72% 0.027 131)",
+          "oklch(84% 0.019 131)",
+          "oklch(95% 0.007 131)"
+        ]
+      },
+      "noodle-orange": {
+        "role": "tertiary",
+        "displayName": "Noodle Orange",
+        "canonical": "#f0601f",
+        "tonalRamp": [
+          "oklch(15% 0.040 41)",
+          "oklch(26% 0.114 41)",
+          "oklch(38% 0.163 41)",
+          "oklch(49% 0.188 41)",
+          "oklch(61% 0.188 41)",
+          "oklch(72% 0.163 41)",
+          "oklch(84% 0.114 41)",
+          "oklch(95% 0.040 41)"
+        ]
+      },
+      "toast": {
+        "role": "tertiary",
+        "displayName": "Toast",
+        "canonical": "#efd9a7",
+        "tonalRamp": [
+          "oklch(15% 0.015 87)",
+          "oklch(26% 0.041 87)",
+          "oklch(38% 0.059 87)",
+          "oklch(49% 0.068 87)",
+          "oklch(61% 0.068 87)",
+          "oklch(72% 0.059 87)",
+          "oklch(84% 0.041 87)",
+          "oklch(95% 0.015 87)"
+        ]
+      },
+      "ice": {
+        "role": "tertiary",
+        "displayName": "Ice Blue",
+        "canonical": "#bfe4f5",
+        "tonalRamp": [
+          "oklch(15% 0.009 227)",
+          "oklch(26% 0.027 227)",
+          "oklch(38% 0.039 227)",
+          "oklch(49% 0.044 227)",
+          "oklch(61% 0.044 227)",
+          "oklch(72% 0.039 227)",
+          "oklch(84% 0.027 227)",
+          "oklch(95% 0.009 227)"
+        ]
+      },
+      "bandung": {
+        "role": "tertiary",
+        "displayName": "Bandung Pink",
+        "canonical": "#ff9cb9",
+        "tonalRamp": [
+          "oklch(15% 0.026 1)",
+          "oklch(26% 0.073 1)",
+          "oklch(38% 0.104 1)",
+          "oklch(49% 0.120 1)",
+          "oklch(61% 0.120 1)",
+          "oklch(72% 0.104 1)",
+          "oklch(84% 0.073 1)",
+          "oklch(95% 0.026 1)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Kopi Ink",
+        "canonical": "#1c0d07",
+        "tonalRamp": [
+          "oklch(15% 0.006 43)",
+          "oklch(26% 0.017 43)",
+          "oklch(38% 0.025 43)",
+          "oklch(49% 0.028 43)",
+          "oklch(61% 0.028 43)",
+          "oklch(72% 0.025 43)",
+          "oklch(84% 0.017 43)",
+          "oklch(95% 0.006 43)"
+        ]
+      },
+      "ink-hover": {
+        "role": "neutral",
+        "displayName": "Kopi Ink, hover",
+        "canonical": "#43200f",
+        "tonalRamp": [
+          "oklch(15% 0.013 45)",
+          "oklch(26% 0.036 45)",
+          "oklch(38% 0.052 45)",
+          "oklch(49% 0.059 45)",
+          "oklch(61% 0.059 45)",
+          "oklch(72% 0.052 45)",
+          "oklch(84% 0.036 45)",
+          "oklch(95% 0.013 45)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The kerak heading; the footer line runs larger."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Dish names; outlet names run slightly larger."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Short text under a heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Addresses, notes and general text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons; tabs, links and prices run slightly lighter."
+      }
+    },
+    "shadows": [
+      {
+        "name": "loose-ingredient",
+        "value": "drop-shadow(3px 14px 12px rgb(40 0 0 / .55))",
+        "purpose": "cut-outs lying on the sambal."
+      },
+      {
+        "name": "served-dish",
+        "value": "drop-shadow(6px 26px 24px rgb(40 12 0 / .45))",
+        "purpose": "the large menu photo."
+      },
+      {
+        "name": "tray",
+        "value": "0 10px 26px rgb(20 5 0 / .4)",
+        "purpose": "the floating order bar."
+      },
+      {
+        "name": "egg",
+        "value": "0 3px 8px rgb(30 0 0 / .35)",
+        "purpose": "the cursor."
+      }
+    ],
+    "motion": [
+      {
+        "name": "out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Shared easing for interface movement."
+      },
+      {
+        "name": "press",
+        "value": "transform .35s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Button hover and press."
+      },
+      {
+        "name": "field-swap",
+        "value": "background-color .7s cubic-bezier(.16, 1, .3, 1), color .4s",
+        "purpose": "Menu category colour change."
+      },
+      {
+        "name": "row-in",
+        "value": ".55s cubic-bezier(.16, 1, .3, 1), 30ms stagger, capped at .15s",
+        "purpose": "Menu rows arriving; from translateY(26px) rotate(1.2deg)."
+      },
+      {
+        "name": "serve",
+        "value": ".95s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Dish photo spinning in; from translateX(70%) rotate(150deg) scale(.8)."
+      },
+      {
+        "name": "tear",
+        "value": "transform .55s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Outlet strip sliding aside on hover."
+      },
+      {
+        "name": "reduced",
+        "value": "animation: none; transition-duration: .01ms",
+        "purpose": "CSS behaviour with reduced motion on."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "max-width: 759px"
+      },
+      {
+        "name": "outlet-stack",
+        "value": "max-width: 1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Yolk Button",
+      "kind": "button",
+      "refersTo": "button-yolk",
+      "description": "Main action in the hero and tray.",
+      "html": "<button type=\"button\" class=\"ds-btn-yolk\">Find your outlet</button>",
+      "css": ".ds-btn-yolk { display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: 0 1.6rem; border: 0; border-radius: 99px; background: var(--yolk, #ffc42b); color: var(--ink, #1c0d07); font: 750 1.1rem/1.5 var(--text, \"Hanken Grotesk\", system-ui, sans-serif); white-space: nowrap; cursor: pointer; transition: transform .35s var(--out, cubic-bezier(.16, 1, .3, 1)), background-color .2s, color .2s; } .ds-btn-yolk:hover { background: #ffd663; transform: scale(1.045) rotate(-1.2deg); } .ds-btn-yolk:active { transform: scale(.95); } .ds-btn-yolk:focus-visible { outline: 3px solid var(--ink, #1c0d07); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; } @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Main action on sage and paper.",
+      "html": "<button type=\"button\" class=\"ds-btn-ink\">Hold to pour</button>",
+      "css": ".ds-btn-ink { display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: 0 1.6rem; border: 0; border-radius: 99px; background: var(--ink, #1c0d07); color: #fff; font: 750 1.1rem/1.5 var(--text, \"Hanken Grotesk\", system-ui, sans-serif); white-space: nowrap; cursor: pointer; transition: transform .35s var(--out, cubic-bezier(.16, 1, .3, 1)), background-color .2s, color .2s; } .ds-btn-ink:hover { background: #43200f; transform: scale(1.045) rotate(-1.2deg); } .ds-btn-ink:active { transform: scale(.95); } .ds-btn-ink:focus-visible { outline: 3px solid var(--ink, #1c0d07); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; } @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }"
+    },
+    {
+      "name": "Red Button",
+      "kind": "button",
+      "refersTo": "button-red",
+      "description": "Main action on the enamel section.",
+      "html": "<button type=\"button\" class=\"ds-btn-red\">Lagi sambal</button>",
+      "css": ".ds-btn-red { display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: 0 1.6rem; border: 0; border-radius: 99px; background: var(--sambal, #b81f0d); color: #fff; font: 750 1.1rem/1.5 var(--text, \"Hanken Grotesk\", system-ui, sans-serif); white-space: nowrap; cursor: pointer; transition: transform .35s var(--out, cubic-bezier(.16, 1, .3, 1)), background-color .2s, color .2s; } .ds-btn-red:hover { background: var(--sambal-deep, #6d0d05); transform: scale(1.045) rotate(-1.2deg); } .ds-btn-red:active { transform: scale(.95); } .ds-btn-red:focus-visible { outline: 3px solid var(--ink, #1c0d07); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; } @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Second action next to yolk.",
+      "html": "<button type=\"button\" class=\"ds-btn-ghost\">More kerak</button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: 0 1.6rem; border: 0; border-radius: 99px; background: #fff; color: var(--ink, #1c0d07); font: 750 1.1rem/1.5 var(--text, \"Hanken Grotesk\", system-ui, sans-serif); white-space: nowrap; cursor: pointer; transition: transform .35s var(--out, cubic-bezier(.16, 1, .3, 1)), background-color .2s, color .2s; } .ds-btn-ghost:hover { background: var(--sage, #a9ccae); transform: scale(1.045) rotate(-1.2deg); } .ds-btn-ghost:active { transform: scale(.95); } .ds-btn-ghost:focus-visible { outline: 3px solid var(--ink, #1c0d07); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; } @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Second action on the enamel section.",
+      "html": "<button type=\"button\" class=\"ds-btn-line\">Wipe the plate</button>",
+      "css": ".ds-btn-line { display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: 0 1.6rem; border: 0; border-radius: 99px; background: var(--enamel, #fbfcff); color: var(--cobalt, #1c3b94); font: 750 1.1rem/1.5 var(--text, \"Hanken Grotesk\", system-ui, sans-serif); white-space: nowrap; cursor: pointer; box-shadow: inset 0 0 0 3px var(--cobalt, #1c3b94); transition: transform .35s var(--out, cubic-bezier(.16, 1, .3, 1)), background-color .2s, color .2s; } .ds-btn-line:hover { background: var(--cobalt, #1c3b94); color: #fff; transform: scale(1.045) rotate(-1.2deg); } .ds-btn-line:active { transform: scale(.95); } .ds-btn-line:focus-visible { outline: 3px solid var(--ink, #1c0d07); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; } @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }"
+    },
+    {
+      "name": "Area Pills",
+      "kind": "chip",
+      "refersTo": "area-pill-selected",
+      "description": "Outlet area filter; the selected pill turns yolk.",
+      "html": "<div class=\"ds-pills\"><button type=\"button\" class=\"ds-pill\" aria-pressed=\"true\">All</button><button type=\"button\" class=\"ds-pill\" aria-pressed=\"false\">Johor Bahru</button></div>",
+      "css": ".ds-pills { display: flex; flex-wrap: wrap; gap: .4rem; padding: 1rem; background: var(--leaf-deep, #083620); color: #f3ffe9; } .ds-pill { min-height: 2.9rem; padding: 0 1.15rem; border: 0; border-radius: 99px; background: none; color: inherit; font: 700 1.0625rem/1.5 var(--text, \"Hanken Grotesk\", system-ui, sans-serif); box-shadow: inset 0 0 0 2.5px currentColor; cursor: pointer; transition: background-color .2s, color .2s; } .ds-pill:hover { background: #ffffff24; } .ds-pill[aria-pressed=\"true\"] { background: var(--yolk, #ffc42b); color: var(--ink, #1c0d07); box-shadow: none; } .ds-pill:focus-visible { outline: 3px solid var(--ink, #1c0d07); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; } @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }"
+    },
+    {
+      "name": "Navigation Pill",
+      "kind": "nav",
+      "description": "White pill of links over the hero.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#menu\">Menu</a><a href=\"#outlets\">Outlets</a><a href=\"#catering\">Catering</a></nav>",
+      "css": ".ds-nav { display: inline-flex; gap: .2rem; padding: .25rem; border-radius: 99px; background: #fff; color: var(--ink, #1c0d07); font: 700 1.0625rem/1.5 var(--text, \"Hanken Grotesk\", system-ui, sans-serif); } .ds-nav a { padding: .55rem 1.05rem; border-radius: 99px; color: inherit; text-decoration: none; transition: background-color .2s; } .ds-nav a:hover { background: var(--yolk, #ffc42b); } .ds-nav a:focus-visible { outline: 3px solid var(--ink, #1c0d07); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; } @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }"
+    },
+    {
+      "name": "Menu Row",
+      "kind": "custom",
+      "description": "Dish name, price and add button; fills as a pill on hover or focus.",
+      "html": "<div class=\"ds-field\"><div class=\"ds-row\"><h3>Nasi Lemak Biasa</h3><span>RM 6.90</span><button type=\"button\" aria-label=\"Add Nasi Lemak Biasa\">+</button></div></div>",
+      "css": ".ds-field { padding: 1rem; background: var(--yolk, #ffc42b); } .ds-row { display: grid; grid-template-columns: 1fr auto auto; gap: .4rem 1.3rem; align-items: center; padding: .42rem .5rem .42rem 1.1rem; border-radius: 99px; color: var(--ink, #1c0d07); transition: background-color .2s, color .2s; } .ds-row h3 { margin: 0; font: 400 1.45rem/1.02 var(--display, \"Bagel Fat One\", \"Arial Rounded MT Bold\", sans-serif); letter-spacing: -.02em; transition: transform .4s var(--out, cubic-bezier(.16, 1, .3, 1)); } .ds-row span { font: 700 1.12rem var(--text, \"Hanken Grotesk\", system-ui, sans-serif); font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-row button { width: 2.9rem; height: 2.9rem; padding: 0; border: 0; border-radius: 50%; background: var(--ink, #1c0d07); color: var(--yolk, #ffc42b); font: 400 1.5rem/1 var(--display, \"Bagel Fat One\", \"Arial Rounded MT Bold\", sans-serif); cursor: pointer; transition: transform .3s var(--out, cubic-bezier(.16, 1, .3, 1)), background-color .2s; } .ds-row:hover, .ds-row:focus-within { background: var(--sambal, #b81f0d); color: #fff; } .ds-row:hover h3 { transform: translateX(.5rem); } .ds-row:hover button, .ds-row:focus-within button { background: #fff; color: var(--ink, #1c0d07); } .ds-row button:hover { transform: scale(1.14) rotate(12deg); } .ds-row button:active { transform: scale(.88); } .ds-row button:focus-visible { outline: 3px solid var(--ink, #1c0d07); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; } @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }"
+    },
+    {
+      "name": "Sentence Field",
+      "kind": "input",
+      "refersTo": "sentence-field",
+      "description": "Catering field set inside a display-face sentence.",
+      "html": "<label class=\"ds-say\">at <input type=\"text\" placeholder=\"office, hall\"></label>",
+      "css": ".ds-say { display: inline-flex; align-items: center; gap: .32em; padding: 1rem; background: var(--paper, #dcbb8a); color: var(--ink, #1c0d07); font: 400 1.9rem/1.25 var(--display, \"Bagel Fat One\", \"Arial Rounded MT Bold\", sans-serif); letter-spacing: -.015em; } .ds-say input { width: 8em; max-width: 100%; height: 1.36em; padding: 0 .06em; border: 0; border-bottom: .09em solid var(--sambal, #b81f0d); border-radius: 0; background: none; color: var(--sambal-deep, #6d0d05); caret-color: var(--sambal, #b81f0d); font: inherit; letter-spacing: inherit; transition: background-color .2s; } .ds-say input::placeholder { color: #7a3a20; opacity: 1; } .ds-say input:hover, .ds-say input:focus { background: #ffffff59; } .ds-say input:focus-visible { outline: 3px solid var(--ink, #1c0d07); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; } @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }"
+    },
+    {
+      "name": "Group Order Bar",
+      "kind": "custom",
+      "refersTo": "tray-bar",
+      "description": "Floating order summary; opens the tray list.",
+      "html": "<button type=\"button\" class=\"ds-tray\"><b>3</b><span>dishes on the tray</span><strong>RM 24.80</strong><em>Open</em></button>",
+      "css": ".ds-tray { display: flex; align-items: center; gap: .7rem; width: 100%; max-width: 25rem; min-height: 3.7rem; padding: 0 1.2rem 0 .55rem; border: 0; border-radius: 99px; background: var(--ink, #1c0d07); color: #fff; font: 650 1.0625rem/1.5 var(--text, \"Hanken Grotesk\", system-ui, sans-serif); text-align: left; cursor: pointer; box-shadow: 0 10px 26px rgb(20 5 0 / .4); } .ds-tray b { display: grid; place-items: center; min-width: 2.7rem; height: 2.7rem; border-radius: 99px; background: var(--yolk, #ffc42b); color: var(--ink, #1c0d07); font: 400 1.35rem var(--display, \"Bagel Fat One\", \"Arial Rounded MT Bold\", sans-serif); } .ds-tray span { flex: 1; } .ds-tray strong { font-variant-numeric: tabular-nums; } .ds-tray em { font-style: normal; text-decoration: underline; text-underline-offset: .2em; } .ds-tray:focus-visible { outline: 3px solid var(--ink, #1c0d07); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; } @media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Plate You Can Play With",
+    "overview": "The shop's own ingredients run the page. Rice, kerak and sambal behave like physical stuff: you can scatter them, pour them and smear them. Around them the page is simple: large flat fields of colour, very big rounded letters, plain text for the facts, and pill-shaped controls.\n\nFood is always real. It comes from the shop's own photos, cut out or turned into textures. Dishes without a photo say so in words.\n\nMotion follows the material. Things fall, settle, spin or swell, then stop. Most moves start fast and slow down hard. With reduced motion on, CSS animation is off, the hero is still until something is moved, the film does not autoplay, and the egg cursor does not appear.",
+    "keyCharacteristics": [
+      "One flat colour field per section, edge to edge.",
+      "Plump display letters at very large sizes, with a plain grotesque for facts.",
+      "Real photo cut-outs and photo textures on flat colour.",
+      "Pill and circle controls with a small tilt or swell on hover.",
+      "Effects sit beside the facts. Outlet, hours and prices are ordinary text."
+    ],
+    "rules": [
+      {
+        "name": "The One Field Rule",
+        "body": "Each section owns one flat colour from edge to edge. Sections meet at a hard edge with no blend between them.",
+        "section": "colors"
+      },
+      {
+        "name": "The Menu Swap Rule",
+        "body": "Changing the menu tab changes the background, text and row hover colours together. A new category needs all three set and checked for contrast.",
+        "section": "colors"
+      },
+      {
+        "name": "The Voice and Facts Rule",
+        "body": "Headings, dish names, outlet names and the catering sentence use the display face. Prices, addresses, hours and buttons use the grotesque.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shop Name Rule",
+        "body": "The name is always `nasi lemak shop.`, lowercase with the full stop.",
+        "section": "typography"
+      },
+      {
+        "name": "The Food Casts Shadows Rule",
+        "body": "Photo cut-outs get a soft shadow. Page sections and list rows stay flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Shop's Own Photos Rule",
+        "body": "Food textures and cut-outs may be edited from the shop's photos, never generated. The only shader-coloured part is the sambal's oil film.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** use this file for `/v2` only.",
+      "**Do** make new food textures and cut-outs from the shop's own photos.",
+      "**Do** give each section one flat field from the palette and set text and controls to suit it.",
+      "**Do** keep outlet, hours and prices as ordinary readable text, separate from any effect.",
+      "**Do** give every play surface a real button where it has an action, and a still version for reduced motion.",
+      "**Do** use the shared fast-start easing, `cubic-bezier(.16, 1, .3, 1)`, for interface movement."
+    ],
+    "donts": [
+      "**Don't** restyle V1 (`src/app/(v1)`, route `/`) from this file.",
+      "**Don't** generate food, or stand in a different dish when a photo is missing.",
+      "**Don't** colour food in a shader, apart from the sambal's oil film. Lighting and grading a photo texture is fine.",
+      "**Don't** put a shadow on buttons, menu rows or outlet strips.",
+      "**Don't** set addresses, prices or hours in the display face."
+    ]
+  }
+}
