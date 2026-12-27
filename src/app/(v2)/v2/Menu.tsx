@@ -1,66 +1,92 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import { MENU_CATEGORIES } from "@/data/site-data";
-import { teaStatus } from "./hours";
-import { useTray } from "./Tray";
 
-/** Only dishes we have a real photo of. Everything else shows no picture rather than the wrong one. */
-const PHOTO: Record<string, string> = { N01: "lemak", S07: "meesiam", S05: "curry", S08: "currymee", TT01: "cendol", TT02: "karipap", TT03: "rojak", BF01: "kaya", BF02: "peanut", A04: "curry", A01: "chicken", B13: "calamansi", B16: "bandung" };
-const LEAD: Record<string, string | null> = { "nasi-lemak": "lemak", noodles: "meesiam", teatime: "cendol", "light-bites-addons": "peanut", bingsu: null, drinks: "bandung" };
-const LINE: Record<string, string> = {
-  "nasi-lemak": "Rice, sambal, ikan bilis, peanuts, egg and cucumber on every plate. You pick what goes beside it.",
-  noodles: "For the days you don't feel like rice. It happens.",
-  teatime: "Monday to Friday, 2pm to 6pm, dine-in only. The cendol is made with Makan Time.",
-  "light-bites-addons": "Toast, eggs, and extra lauk for people who planned badly.",
-  bingsu: "Shaved ice for a very hot country.",
-  drinks: "First price is hot, second is iced.",
+import { useRef, useState, type KeyboardEvent } from "react";
+import { MENU_CATEGORIES, type MenuItem } from "@/data/site-data";
+
+/** Lettering, a short line and the photo that goes with each part of the shop's menu. */
+const LOOK: Record<string, { word: string; line: string; photo?: { id: string; w: number; h: number } }> = {
+  "nasi-lemak": { word: "nasi lemak", line: "Coconut rice, sambal, ikan bilis, peanuts, egg and cucumber come with every plate.", photo: { id: "nasi", w: 750, h: 643 } },
+  noodles: { word: "noodles", line: "Hot bowls and fried beehoon, all day.", photo: { id: "meesiam", w: 809, h: 565 } },
+  teatime: { word: "tea time", line: "Monday to Friday, 2pm to 6pm, dine-in only. Ask at the counter for prices.", photo: { id: "cendol", w: 860, h: 911 } },
+  "light-bites-addons": { word: "toast & extras", line: "Toast, eggs and extra lauk for your plate.", photo: { id: "toast", w: 464, h: 362 } },
+  bingsu: { word: "bingsu", line: "Shaved milk ice. Five flavours, one price." },
+  drinks: { word: "drinks", line: "Where there are two prices, the first is hot and the second is iced." },
 };
 
+const tidy = (item: MenuItem) => ({
+  code: item.code,
+  name: item.name.replace("Add-On: ", ""),
+  note: item.note.replace(/ \(Hot[^)]*\)/, ""),
+  price: item.numericPrice === undefined ? null : item.price,
+});
+
 export function Menu() {
-  const [cat, setCat] = useState(0), [dish, setDish] = useState<string | null>(null), [tea, setTea] = useState<string | null>(null);
-  const { tray, add } = useTray();
-  const tabs = useRef<HTMLDivElement>(null);
-  const c = MENU_CATEGORIES[cat];
-  const photo = dish ?? LEAD[c.id];
-  useEffect(() => setTea(teaStatus().label), []);
-  const pick = (i: number, focus = false) => {
-    setCat(i); setDish(null);
-    const b = tabs.current?.children[i] as HTMLElement | undefined;
-    b?.parentElement?.scrollTo({ left: b.offsetLeft - 20, behavior: "smooth" });
-    if (focus) b?.focus({ preventScroll: true });
+  const [at, setAt] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const cat = MENU_CATEGORIES[at];
+  const look = LOOK[cat.id];
+  const extras = cat.items.filter((i) => i.name.startsWith("Add-On: "));
+  const mains = cat.items.filter((i) => !extras.includes(i));
+
+  const onKey = (e: KeyboardEvent) => {
+    const n = MENU_CATEGORIES.length;
+    const to = { ArrowRight: (at + 1) % n, ArrowLeft: (at + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    setAt(to);
+    tabs.current[to]?.focus();
   };
+
   return (
-    <section className="menu" id="menu" data-cat={c.id} aria-labelledby="t-menu">
-      <div className="menu-head">
-        <h2 id="t-menu">Eat what?</h2>
-        <div className="tabs" role="tablist" aria-label="Menu sections" ref={tabs}
-          onKeyDown={(e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); pick((cat + d + MENU_CATEGORIES.length) % MENU_CATEGORIES.length, true); } }}>
-          {MENU_CATEGORIES.map((m, i) => (
-            <button key={m.id} role="tab" type="button" id={`tab-${m.id}`} aria-selected={i === cat} aria-controls="menu-panel" tabIndex={i === cat ? 0 : -1} onClick={() => pick(i)}>{m.label}</button>
+    <section className="menu" id="menu" data-cat={cat.id} aria-labelledby="t-menu">
+      <div className="curve">
+        <h2 id="t-menu">What&rsquo;s your order?</h2>
+        <div className="tabs" role="tablist" aria-label="Menu" onKeyDown={onKey}>
+          {MENU_CATEGORIES.map((c, i) => (
+            <button
+              key={c.id}
+              ref={(el) => { tabs.current[i] = el; }}
+              type="button"
+              role="tab"
+              id={`tab-${c.id}`}
+              aria-selected={i === at}
+              aria-controls="menu-list"
+              tabIndex={i === at ? 0 : -1}
+              onClick={() => setAt(i)}
+            >
+              {LOOK[c.id].word}
+            </button>
           ))}
         </div>
-      </div>
-      <div className="menu-body" id="menu-panel" role="tabpanel" aria-labelledby={`tab-${c.id}`}>
-        <div className="menu-list">
-          <p className="menu-line">{LINE[c.id]}{c.id === "teatime" && tea ? <strong> {tea}.</strong> : null}</p>
-          <ul key={c.id}>
-            {c.items.map((it) => {
-              const n = tray[it.code] ?? 0, p = PHOTO[it.code];
-              const show = () => setDish(p ?? null);
-              return (
-                <li key={it.code} data-on={n || undefined} onPointerEnter={show} onFocus={show}>
-                  <h3>{it.name.replace("Add-On: ", "Extra ")}</h3>
-                  <span className="price">{it.numericPrice === undefined ? "Ask in store" : it.price}</span>
-                  <button type="button" data-cursor="Add" onClick={() => { add(it.code, 1); show(); }} aria-label={`Add ${it.name} to your tray${n ? `, ${n} so far` : ""}`}>{n || "+"}</button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-        <div className="dish" aria-hidden="true">
-          {photo ? <img key={photo} src={`/v2-media/${photo}.webp`} alt="" data-photo={photo} /> : <p key="none">No photo yet. Trust us.</p>}
+
+        <div className={look.photo ? "panel swap" : "panel wide swap"} id="menu-list" role="tabpanel" aria-labelledby={`tab-${cat.id}`} key={cat.id}>
+          <div className="side">
+            <p>{look.line}</p>
+            {look.photo && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={`/v2-media/${look.photo.id}.webp`} width={look.photo.w} height={look.photo.h} alt="" loading="lazy" />
+            )}
+          </div>
+          <div className="lists">
+            <List items={mains} />
+            {extras.length > 0 && <><h3>Extras for your plate</h3><List items={extras} /></>}
+          </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function List({ items }: { items: MenuItem[] }) {
+  return (
+    <ul>
+      {items.map(tidy).map((i) => (
+        <li key={i.code}>
+          <span className="dish">{i.name}</span>
+          {i.price && <span className="cost">{i.price}</span>}
+          <span className="what">{i.note}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
